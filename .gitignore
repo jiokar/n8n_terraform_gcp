@@ -1,0 +1,42 @@
+# --- Terraform のローカル設定とキャッシュ ---
+# terraform init でダウンロードされるプラグインやモジュール
+.terraform/
+.terraform.d/
+.terraform.lock.hcl
+
+# --- Terraform State ファイル (最重要) ---
+# 秘密情報が含まれるため、絶対にコミットしてはいけません
+*.tfstate
+*.tfstate.*
+
+# --- 変数ファイル ---
+# 環境固有の値やパスワードが含まれることが多いため除外
+*.tfvars
+*.tfvars.json
+
+# --- クラッシュログ ---
+crash.log
+crash.log.*
+
+# --- GCP 認証情報 (念の為の安全策) ---
+# 本来リポジトリ内に置くべきではありませんが、誤ってコミットしないよう除外
+*account.json
+*credentials.json
+*gcp-key.json
+service-account-key.json
+
+# --- 任意: 環境ごとの設定ファイルの上書きなど ---
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# --- 一般的なOS/エディタ設定 ---
+.DS_Store
+.idea/
+.vscode/
+
+# --- 例外的にコミットするファイル (推奨) ---
+# 変数のテンプレートファイルは共有するためにコミットする
+!example.tfvars
+!terraform.tfvars.example
