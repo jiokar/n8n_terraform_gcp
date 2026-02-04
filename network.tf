@@ -40,15 +40,3 @@ resource "google_service_networking_connection" "private_vpc_connection" {
   service                 = "servicenetworking.googleapis.com"
   reserved_peering_ranges = [google_compute_global_address.private_ip_range.name]
 }
-
-# VPCコネクタ (Cloud Run用)
-resource "google_vpc_access_connector" "connector" {
-  name          = "n8n-connector"
-  region        = local.region
-  ip_cidr_range = "10.8.0.0/28"
-  network       = google_compute_network.vpc.name
-  machine_type  = "e2-micro" # 最も安いマシンタイプ
-  min_instances = 2          # 最小構成台数 (仕様上2が最小です)
-  max_instances = 3          # 最大台数 (エラー解消に必須。コスト優先なら3程度でOK)
-  depends_on    = [google_project_service.enabled_apis]
-}

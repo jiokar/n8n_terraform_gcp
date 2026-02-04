@@ -9,13 +9,17 @@ resource "google_cloud_run_v2_service" "n8n" {
     service_account = google_service_account.n8n_sa.email
 
     vpc_access {
-      connector = google_vpc_access_connector.connector.id
+      network_interfaces {
+        network    = google_compute_network.vpc.name
+        subnetwork = google_compute_subnetwork.subnet.name
+      }
+
       # Cloud SQL(プライベートIP)へはVPC経由、RSS/Slackへは直接アクセスになります。
       egress = "PRIVATE_RANGES_ONLY"
     }
 
     containers {
-      image = "n8nio/n8n:2.2.4"
+      image = "n8nio/n8n:2.6.3"
       resources {
         limits = {
           cpu    = "1000m"
